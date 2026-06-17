@@ -164,12 +164,13 @@ def chart_price_boxplot(df: pd.DataFrame) -> plt.Figure:
     data_by_year  = [df[df["year"] == y]["price"].values for y in years_present]
 
     fig, ax = plt.subplots(figsize=(12, 5))
-    bp = ax.boxplot(data_by_year, labels=[str(y) for y in years_present],
+    bp = ax.boxplot(data_by_year,
                     patch_artist=True, notch=False,
                     medianprops=dict(color=ACCENT, linewidth=2),
                     flierprops=dict(marker="o", color=RED, markersize=3, alpha=0.4),
                     whiskerprops=dict(color=TEXT_COL),
                     capprops=dict(color=TEXT_COL))
+    ax.set_xticklabels([str(y) for y in years_present], rotation=45, ha="right")
     for patch in bp["boxes"]:
         patch.set_facecolor(PALETTE)
         patch.set_alpha(0.6)
